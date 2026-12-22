@@ -5,58 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Binfluencer: the only influencer worth following</title>
   <meta name="description" content="Binfluencer tells you which bin goes out next and reminds you the night before. No sign-up, no fuss, no dancing.">
+  <meta name="theme-color" content="#F7F9FB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1720" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="bincent-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="bincent-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <style>
-    :root { color-scheme: light dark; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
-      color: #14202e;
-      background: #f7f9fb;
-    }
-    header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
-    header img { width: 72px; height: 72px; border-radius: 16px; }
-    h1 { font-size: 1.7rem; margin: 0; }
-    .tagline { color: #5b6b7c; margin: 0; }
-    h2 { font-size: 1.2rem; margin-top: 2rem; }
-    a { color: #0b6bcb; }
-    ul { padding-left: 1.2rem; }
-    li { margin-bottom: 0.5rem; }
-    .box { background: #e9f1f9; border-radius: 12px; padding: 12px 16px; }
-    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0; }
-    .stat { flex: 1 1 140px; background: #e9f1f9; border-radius: 12px; padding: 10px 14px; }
-    .stat b { display: block; font-size: 1.4rem; }
-    .stat span { color: #5b6b7c; font-size: 0.9rem; }
-    .get { display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0; }
-    .get a { display: inline-block; background: #14202e; color: #ffffff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 12px; }
-    .get a:hover { background: #0b6bcb; }
-    footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #dde5ee; text-align: center; color: #5b6b7c; font-size: 0.9rem; }
-    footer img { width: 160px; height: auto; display: block; margin: 0 auto 8px; }
-    audio { width: 100%; margin: 0.5rem 0 0; }
-    .get button { font: inherit; cursor: pointer; background: transparent; color: inherit; font-weight: 700; padding: 10px 18px; border-radius: 12px; border: 2px solid currentColor; }
-    .get button:hover { color: #0b6bcb; }
-    .share-note { font-size: 0.9rem; color: #5b6b7c; align-self: center; }
-    @media (prefers-color-scheme: dark) {
-      body { color: #e6edf3; background: #0f1720; }
-      .tagline, footer, .stat span { color: #9fb0c1; }
-      a { color: #6cb2ff; }
-      .box, .stat { background: #172433; }
-      footer { border-top-color: #243447; }
-      .get a { background: #e6edf3; color: #0f1720; }
-      .get a:hover { background: #6cb2ff; }
-      .get button:hover { color: #6cb2ff; }
-      .share-note { color: #9fb0c1; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <header class="top">
     <img src="binfluencer-icon.png" alt="Binfluencer app icon: Bincent, a green wheelie bin, taking a selfie">
     <div>
       <h1>Binfluencer</h1>
@@ -64,14 +22,27 @@
     </div>
   </header>
 
-  <p>
-    It's 6:58am. You're at the kerb in your dressing gown, holding a bin, wondering if it's blue week or green week.
-    Your neighbour's bin is out. Is that a clue, or a trap?
-  </p>
-  <p>
-    Binfluencer ends the guesswork. It tells you which bin goes out next, and reminds you the night before.
-    That's it. That's the content.
-  </p>
+  <div class="hero">
+    <img src="bincent-blue.webp" alt="Bincent, a cheerful blue wheelie bin giving a thumbs up" width="480" height="547">
+    <div>
+      <p>
+        It's 6:58am. You're at the kerb in your dressing gown, holding a bin, wondering if it's blue week or green week.
+        Your neighbour's bin is out. Is that a clue, or a trap?
+      </p>
+      <p>
+        Binfluencer ends the guesswork. It tells you which bin goes out next, and reminds you the night before.
+        That's it. That's the content.
+      </p>
+    </div>
+  </div>
+
+  <div class="get">
+    <a href="https://apps.apple.com/gb/app/id6822167610">Download on the App Store</a>
+    <a href="https://play.google.com/store/apps/details?id=com.lbysoftware.binfluencer&amp;pcampaignid=web_share">Get it on Google Play</a>
+    <button type="button" id="share-btn">Share Binfluencer</button>
+    <span class="note" id="share-note" role="status" aria-live="polite"></span>
+  </div>
+  <p class="note">Free to download. An independent app, not a government or council service.</p>
 
   <div class="stats">
     <div class="stat"><b>0</b><span>dance routines</span></div>
@@ -79,19 +50,38 @@
     <div class="stat"><b>1</b><span>very clear message: put the bin out</span></div>
   </div>
 
-  <div class="get">
-    <a href="https://apps.apple.com/gb/app/id6822167610">Download on the App Store</a>
-    <a href="https://play.google.com/store/apps/details?id=com.lbysoftware.binfluencer&amp;pcampaignid=web_share">Get it on Google Play</a>
-    <button type="button" id="share-btn">Share Binfluencer</button>
-    <span class="share-note" id="share-note" role="status" aria-live="polite"></span>
+  <section class="screenshots" aria-labelledby="screenshots-heading">
+    <h2 id="screenshots-heading">See Binfluencer in action</h2>
+    <p>From "which bin is it?" to "bins are out", without having to peer at next door's driveway.</p>
+    <p class="screenshots-hint">Swipe to see more screenshots.</p>
+    <div class="screenshots-gallery" tabindex="0" role="region" aria-label="Binfluencer app screenshots">
+      <a href="screenshots/binfluencer-screen-next.jpg" aria-label="View full-size screenshot: Home screen showing the blue bin is next, this Wednesday, out by 6am"><img src="screenshots/binfluencer-screen-next.jpg" alt="Home screen showing the blue bin is next, this Wednesday, out by 6am" width="760" height="1651" loading="eager" decoding="async"></a>
+      <a href="screenshots/binfluencer-screen-reminders.jpg" aria-label="View full-size screenshot: Reminder settings with a choice of evening times and a last call nudge"><img src="screenshots/binfluencer-screen-reminders.jpg" alt="Reminder settings with a choice of evening times and a last call nudge" width="760" height="1651" loading="eager" decoding="async"></a>
+      <a href="screenshots/binfluencer-screen-upcoming.jpg" aria-label="View full-size screenshot: Coming up list showing which bins go out over the next few weeks"><img src="screenshots/binfluencer-screen-upcoming.jpg" alt="Coming up list showing which bins go out over the next few weeks" width="760" height="1651" loading="eager" decoding="async"></a>
+      <a href="screenshots/binfluencer-screen-guide.jpg" aria-label="View full-size screenshot: Bin guide search for tea bags, showing they go in the brown bin in Glasgow"><img src="screenshots/binfluencer-screen-guide.jpg" alt="Bin guide search for tea bags, showing they go in the brown bin in Glasgow" width="760" height="1651" loading="lazy" decoding="async"></a>
+      <a href="screenshots/binfluencer-screen-household.jpg" aria-label="View full-size screenshot: Share your home screen, so one person taps Done and everyone knows"><img src="screenshots/binfluencer-screen-household.jpg" alt="Share your home screen, so one person taps Done and everyone knows" width="760" height="1651" loading="lazy" decoding="async"></a>
+      <a href="screenshots/binfluencer-screen-addresses.jpg" aria-label="View full-size screenshot: Several saved addresses, with the brown and green bins next for a holiday home"><img src="screenshots/binfluencer-screen-addresses.jpg" alt="Several saved addresses, with the brown and green bins next for a holiday home" width="760" height="1651" loading="lazy" decoding="async"></a>
+    </div>
+  </section>
+
+  <h2>How it works</h2>
+  <div class="cards">
+    <div class="card"><h3>1. Pop in your postcode</h3><p>Pick your address from the list. No email, no password, no "verify you're human".</p></div>
+    <div class="card"><h3>2. Choose your nudge</h3><p>6pm, 7pm, 8pm or 9pm the night before. Whenever you're most likely to still be wearing shoes.</p></div>
+    <div class="card"><h3>3. Put the bin out</h3><p>Tap "Done, bins are out" and get on with your evening. Bincent is proud of you.</p></div>
   </div>
 
   <h2>Meet Bincent</h2>
-  <p>
-    Bincent is our mascot: a green wheelie bin with a phone, a winning smile and very strong opinions about pizza boxes.
-    He's the only influencer whose content is literally rubbish, and he's proud of it. He changes colour to match
-    whichever bin is going out, because he's a professional.
-  </p>
+  <div class="crew">
+    <img src="bincent-high-five.webp" alt="A green bin and a brown bin sharing a high five" width="520" height="399" loading="lazy">
+    <div>
+      <p>
+        Bincent is the only influencer whose content is literally rubbish, and he's proud of it. He's a wheelie bin with
+        a phone, a winning smile and very strong opinions about pizza boxes. He changes colour to match
+        whichever bin is going out, because he's a professional.
+      </p>
+    </div>
+  </div>
 
   <h2 id="jingle">The Binfluencer jingle</h2>
   <p>
@@ -104,42 +94,77 @@
 
   <h2>What it does</h2>
   <ul>
-    <li><strong>Next bin at a glance.</strong> Which bin, which day. No algorithm, no drama.</li>
+    <li><strong>Next bin at a glance.</strong> Which bin, which day, and what's coming up over the next few weeks. No algorithm, no drama.</li>
     <li><strong>Night-before reminders.</strong> A polite nudge like "Blue bin out tonight", at a time you pick.
       Far less annoying than your group chat.</li>
+    <li><strong>Last call.</strong> Still not tapped Done? Bincent gives you one final nudge, late that night or early on the day.
+      Then he lets it go. He has boundaries.</li>
     <li><strong>Which bin?</strong> Pizza box? Glass jar? That mysterious crinkly plastic? Search it and we'll tell you,
       using your council's actual rules, so you don't have to ask Facebook.</li>
+    <li><strong>Cancelled-collection alerts.</strong> Snow, strikes, broken lorries. If your council publishes a change that affects you,
+      we can let you know. You choose whether to switch these on.</li>
+    <li><strong>Calendar.</strong> Your bin days in your phone's calendar, updating themselves. Very organised. Very adult.</li>
     <li><strong>More than one address (Premium).</strong> Home, your mum's, the holiday let. Become the bin oracle of your entire family.</li>
     <li><strong>Households (Premium).</strong> Share a home with the people you live with, and one person taps "Done, bins are out" so nobody else gets nagged.</li>
-    <li><strong>Calendar.</strong> Your bin days in your phone's calendar, updating themselves. Very organised. Very adult.</li>
   </ul>
 
   <h2>What it doesn't do</h2>
   <ul>
     <li>Make you sign up, log in or remember a password.</li>
     <li>Sell your data. Ever.</li>
+    <li>Take the bin out for you. We've asked Bincent. He says he's more of an ideas bin.</li>
     <li>Dance. Binfluencer does not dance.</li>
   </ul>
 
   <h2>Is it free?</h2>
+  <p>Yes. And if you want the extras, you pay once. No subscription, no renewals.</p>
+  <div class="cards two">
+    <div class="card">
+      <h3>Free</h3>
+      <p>Everything you need for one home.</p>
+      <ul>
+        <li>One address</li>
+        <li>Reminders and last call</li>
+        <li>The "Which bin?" guide</li>
+        <li>Cancelled-collection alerts</li>
+        <li>One small advert on some screens, to keep the lights and the servers on</li>
+      </ul>
+    </div>
+    <div class="card premium">
+      <h3>Premium: £2.99, once</h3>
+      <p>For the bin oracles.</p>
+      <ul>
+        <li>Everything in Free</li>
+        <li>More than one address</li>
+        <li>Shared households</li>
+        <li>No adverts</li>
+      </ul>
+    </div>
+  </div>
   <p>
-    Yes. Binfluencer is free to use for one address, with one small advert at the bottom of some screens to keep the lights
-    and the servers on. Premium is a one-off purchase, with no subscription, that removes the adverts, lets you save more
-    than one address and unlocks households. Some councils sponsor Premium for their residents, and if yours does it
-    switches on automatically.
+    Some councils may sponsor Premium for their residents, and if yours does it switches on automatically.
     Unlike other influencers, we promise never to pretend an advert is our honest opinion about bins.
   </p>
 
-  <h2>Where it works</h2>
+  <h2 id="councils">Where it works</h2>
+  <p>Binfluencer currently covers 12 Scottish council areas. Twelve councils, a lot of bins.</p>
+  <ul class="councils">
+    <li>Aberdeen City</li>
+    <li>Argyll and Bute</li>
+    <li>East Dunbartonshire</li>
+    <li>City of Edinburgh</li>
+    <li>Glasgow City</li>
+    <li>Highland</li>
+    <li>Inverclyde</li>
+    <li>North Lanarkshire</li>
+    <li>Orkney Islands</li>
+    <li>Renfrewshire</li>
+    <li>South Lanarkshire</li>
+    <li>West Lothian</li>
+  </ul>
   <p>
-    Binfluencer currently provides collection information for 12 Scottish council areas:
-    <strong>Aberdeen City</strong>, <strong>Argyll and Bute</strong>, <strong>East Dunbartonshire</strong>, <strong>the City of Edinburgh</strong>,
-    <strong>Glasgow City</strong>, <strong>Highland</strong>, <strong>Inverclyde</strong>,
-    <strong>North Lanarkshire</strong>, <strong>Orkney Islands</strong>, <strong>Renfrewshire</strong>,
-    <strong>South Lanarkshire</strong> and <strong>West Lothian</strong>. Twelve councils, a lot of bins.
-    We add new councils every week, and the ones with the most votes go first. If we don't cover yours yet,
-    search your postcode in the app anyway: it counts as a vote (one per phone, this is not a rigged election).
-    Tap "Tell me when it arrives" and Bincent will let you know the moment your council goes live.
+    <strong>Not on the list yet?</strong> Search your postcode in the app anyway: it counts as a vote (one per phone, this is not a rigged election),
+    and the councils with the most votes go first. Tap "Tell me when it arrives" and Bincent will let you know when your council goes live.
     Then get your family, friends and group chat to vote too. Campaigning has never been so smelly.
   </p>
 
@@ -161,23 +186,36 @@
   <h2>Privacy</h2>
   <p>
     We don't want your data. We barely want your postcode, and only to find your bins.
-    No account, and your addresses and reminders stay on your phone. The small advert comes from Google AdMob,
-    and you get to choose whether they're personalised. The grown-up version is in our
+    There's no account, and your saved addresses and reminder settings stay on your phone. If you share a home or switch on
+    cancelled-collection alerts, we keep only what we need to send them. The small advert comes from Google AdMob,
+    and you get to choose whether it's personalised. The grown-up version is in our
     <a href="privacy-policy.html">Privacy Policy</a>.
   </p>
 
-  <h2>Contact</h2>
+  <h2>Support and contact</h2>
   <p>
     Questions, feedback, bug reports or bin-related confessions:
-    <a href="mailto:hello@lbysoftware.co.uk">hello@lbysoftware.co.uk</a>.
+    <a href="mailto:hello@lbysoftware.co.uk">hello@lbysoftware.co.uk</a>. A real person replies, usually with coffee in hand.
   </p>
+
+  <h2>Ready to follow Bincent?</h2>
+  <div class="get">
+    <a href="https://apps.apple.com/gb/app/id6822167610">Download on the App Store</a>
+    <a href="https://play.google.com/store/apps/details?id=com.lbysoftware.binfluencer&amp;pcampaignid=web_share">Get it on Google Play</a>
+  </div>
+
+  <div class="box green">
+    <p><strong>Who makes Binfluencer?</strong> Look Behind You Software Ltd, a small, independent, family-run software company in Scotland.
+    Small problems. Thoughtful solutions. A sprinkle of geekery. And too much coffee.</p>
+  </div>
 
   <footer>
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="lby-logo-footer-dark.png">
       <img src="lby-logo-footer-light.png" alt="Look Behind You Software logo">
     </picture>
-    Made with 💙 in Scotland<br>© 2026 Look Behind You Software Ltd
+    Made with 💙 in Scotland<br>© 2026 Look Behind You Software Ltd<br>
+    <a href="index.html">Binfluencer</a> · <a href="councils.html">For councils</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="https://lbysoftware.co.uk/">lbysoftware.co.uk</a>
   </footer>
   <script>
     (function () {

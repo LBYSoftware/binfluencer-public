@@ -11,3 +11,6 @@ Made with 💙 in Scotland · Look Behind You Software Ltd
 
 Icons: `favicon.ico`, `bincent-32.png`, `bincent-192.png` and `apple-touch-icon.png` are Bincent, the mascot.
 `binfluencer-icon.png` is the app icon shown in the page header.
+
+Styles for `index.html` live in `style.css`. The screenshots in `screenshots/` are made from the App Store and Google Play
+screenshots. `bincent-blue.webp` and `bincent-high-five.webp` are the mascots shown on the page.
